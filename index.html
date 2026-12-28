@@ -1,21 +1,23 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>buddX · Mağaza ekranları</title>
 <style>
-body{margin:0;background:#0f0f13;color:#fff;font:500 15px/1.4 Inter,system-ui,sans-serif}
-h1{margin:32px 32px 8px;font-size:26px} p{margin:0 32px 24px;color:#aaa}
-.g{display:flex;flex-wrap:wrap;gap:28px;padding:0 32px 48px}
-.c{display:block;width:258px;color:#ddd;text-decoration:none}
-.c iframe{display:block;width:645px;height:1398px;border:0;transform:scale(.4);transform-origin:0 0;pointer-events:none}
-.c{height:calc(1398px*.4 + 30px);overflow:hidden;position:relative}
-.c span{position:absolute;left:0;top:calc(1398px*.4 + 8px);font-size:13px}
-@media (max-width:600px){h1{margin:20px 16px 6px;font-size:20px}p{margin:0 16px 16px}.g{padding:0 16px 32px;gap:20px}}
+html,body{margin:0;padding:0;background:#09090d;overflow-x:hidden}
+.g{display:flex;flex-direction:column;align-items:center;gap:0}
+.g iframe{display:block;border:0;width:100%;max-width:645px}
 </style></head><body>
-<h1>buddX · App Store ve Google Play ekranları</h1>
-<p>Bir ekrana tıklayınca tam boyutta, hareketli olarak açılır.</p>
-<div class="g"><a class="c" href="01-kesfet.html"><iframe src="01-kesfet.html" loading="lazy" scrolling="no" tabindex="-1"></iframe><span>01 · Keşfet</span></a><a class="c" href="02-sureli-bupp.html"><iframe src="02-sureli-bupp.html" loading="lazy" scrolling="no" tabindex="-1"></iframe><span>02 · Süreli bupp!</span></a><a class="c" href="03-kim-bakti.html"><iframe src="03-kim-bakti.html" loading="lazy" scrolling="no" tabindex="-1"></iframe><span>03 · Kim Baktı?</span></a><a class="c" href="04-aktivite-grup.html"><iframe src="04-aktivite-grup.html" loading="lazy" scrolling="no" tabindex="-1"></iframe><span>04 · 1:1 aktivite ve Grup etkinliği</span></a><a class="c" href="05-sehre-hareket-katanlar.html"><iframe src="05-sehre-hareket-katanlar.html" loading="lazy" scrolling="no" tabindex="-1"></iframe><span>05 · Şehre hareket katanlar</span></a><a class="c" href="06-yuzunu-kaydet.html"><iframe src="06-yuzunu-kaydet.html" loading="lazy" scrolling="no" tabindex="-1"></iframe><span>06 · Yüzünü kaydet</span></a><a class="c" href="07-sosyal-dna.html"><iframe src="07-sosyal-dna.html" loading="lazy" scrolling="no" tabindex="-1"></iframe><span>07 · Sosyal DNA</span></a><a class="c" href="08-vibe-geliyorum.html"><iframe src="08-vibe-geliyorum.html" loading="lazy" scrolling="no" tabindex="-1"></iframe><span>08 · bupp! Vibe ve Geliyorum</span></a></div>
+<div class="g">
+<iframe src="01-kesfet.html" scrolling="no" title="01 · Keşfet"></iframe>
+<iframe src="02-sureli-bupp.html" scrolling="no" title="02 · Süreli bupp!"></iframe>
+<iframe src="03-kim-bakti.html" scrolling="no" loading="lazy" title="03 · Kim Baktı?"></iframe>
+<iframe src="04-aktivite-grup.html" scrolling="no" loading="lazy" title="04 · 1:1 aktivite ve Grup etkinliği"></iframe>
+<iframe src="05-sehre-hareket-katanlar.html" scrolling="no" loading="lazy" title="05 · Şehre hareket katanlar"></iframe>
+<iframe src="06-yuzunu-kaydet.html" scrolling="no" loading="lazy" title="06 · Yüzünü kaydet"></iframe>
+<iframe src="07-sosyal-dna.html" scrolling="no" loading="lazy" title="07 · Sosyal DNA"></iframe>
+<iframe src="08-vibe-geliyorum.html" scrolling="no" loading="lazy" title="08 · bupp! Vibe ve Geliyorum"></iframe>
+</div>
 <script>
-(function(){function f(){var w=window.innerWidth<=600?window.innerWidth-32:258,s=w/645;document.querySelectorAll('.c').forEach(function(c){c.style.width=w+'px';c.style.height=(1398*s+30)+'px';c.querySelector('iframe').style.transform='scale('+s+')';c.querySelector('span').style.top=(1398*s+8)+'px';});}
-window.addEventListener('resize',f);f();})();
+(function(){function f(){var w=Math.min(document.documentElement.clientWidth||innerWidth,645);document.querySelectorAll('.g iframe').forEach(function(i){i.style.width=w+'px';i.style.height=Math.round(1398*w/645)+'px';});}
+window.addEventListener('resize',f);window.addEventListener('orientationchange',f);f();})();
 </script>
 </body></html>
